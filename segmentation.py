@@ -141,3 +141,15 @@ plt.xlabel('Number of Clusters (k)')
 plt.ylabel('WCSS (Inertia)')
 plt.xticks(range(1, 11))
 plt.show()
+# we can tell optimal number of clusters is 4
+# Build and fit the final model for gender segmentation
+kmeans3 = KMeans(n_clusters=4, init='k-means++', random_state=42, n_init=10)
+df_encoded['Gender_Cluster'] = kmeans3.fit_predict(X3_scaled)
+# Visualize the new clusters
+plt.figure(figsize=(12, 8))
+sns.scatterplot(data=df_encoded, x='Gender_Male', y='Spending Score (1-100)',
+                hue='Gender_Cluster', palette='viridis', s=100, alpha=0.8, edgecolor='black')
+plt.title('Customer Segments by Gender and Spending')
+plt.legend(title='Cluster')
+plt.show()
+# insights: not that useful
